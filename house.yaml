@@ -1,0 +1,7 @@
+image: /home/fk/Desktop/HongTu/house.pgm
+resolution: 0.050000
+origin: [-10.650000, -29.050000, -nan]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
+

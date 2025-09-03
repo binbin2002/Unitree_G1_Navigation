@@ -48,6 +48,12 @@ class CmdVelController:
                 rospy.logwarn("Received cmd_vel is all zeros. Robot will stop.")
             self.can_move = False
             return
+        # 如果 cmd_vel 速度太小，则认为不能移动
+        if vx <= 0.03 and vy == 0.0 and wz == 0.03:
+            if self.can_move:
+                rospy.logwarn("Received cmd_vel is all zeros. Robot will stop.")
+            self.can_move = False
+            return
 
         # 如果之前因为路径为空而不能动，也忽略
         if not self.can_move:

@@ -1,13 +1,14 @@
 <launch>
     <node pkg="tf" type="static_transform_publisher" name="base_to_body" args="0.0 0 0.0 3.1416 3.1416 0 /body /base_link 1" /> 
     <include file="$(find livox_ros_driver2)/launch_ROS1/msg_MID360.launch">
-    </include>
+    </include> 
     <rosparam command="load" file="$(find fastlio)/config/localize.yaml" />
     <node pkg="fastlio" type="localizer_node" name="localizer_node" output="screen"/>
     <node pkg="fastlio" type="slam_reloc.py" name="slam_reloc" output="screen">
         <param name="pcd_path" value="/home/fk/Desktop/HongTu/G1Nav2D/src/fastlio2/PCD/map.pcd" />
     </node>
     <include file="$(find fastlio)/launch/gridmap_load.launch">
+            <arg name="2dmap_file" default="/home/fk/Desktop/HongTu/maps/house2.yaml" />
             <arg name="rviz" value="false"/>
     </include>
     <include file="$(find tool)/launch/downsample_pointcloud.launch">
