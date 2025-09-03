@@ -5,13 +5,13 @@ TebLocalPlannerROS:
  # Trajectory
 
  teb_autosize: True
- dt_ref: 0.3
- dt_hysteresis: 0.1
+ dt_ref: 0.3 #时间分辨率
+ dt_hysteresis: 0.1 #时间滞后性
  max_samples: 500
- global_plan_overwrite_orientation: True
- allow_init_with_backwards_motion: False
- max_global_plan_lookahead_dist: 2.0
- global_plan_viapoint_sep: 0.2
+ global_plan_overwrite_orientation: True #是否覆盖全局路径的方向
+ allow_init_with_backwards_motion: False #是否允许机器人向后移动
+ max_global_plan_lookahead_dist: 2.0 #全局路径前瞻距离
+ global_plan_viapoint_sep: 0.2 #全局路径中间点的间隔距离
  global_plan_prune_distance: 0.3
  exact_arc_length: False
  feasibility_check_no_poses: 5
@@ -19,8 +19,8 @@ TebLocalPlannerROS:
 
  # Robot
 
- max_vel_x: 0.6
- max_vel_x_backwards: 0.05
+ max_vel_x: 0.7
+ max_vel_x_backwards: 0.1
  max_vel_y: 0.0
  max_vel_theta: 0.5
  acc_lim_x: 0.5
@@ -28,7 +28,7 @@ TebLocalPlannerROS:
  min_turning_radius: 0.0 # diff-drive robot (can turn on place!)
 
  footprint_model: # types: "point", "circular", "two_circles", "line", "polygon"
-   type: "polygon"
+   type: "circle"
    radius: 0.36 # for type "circular"
    line_start: [0.0, 0.0] # for type "line"
    line_end: [0.2, 0.0] # for type "line"
@@ -40,17 +40,17 @@ TebLocalPlannerROS:
 
  # GoalTolerance
 
- xy_goal_tolerance: 0.3
+ xy_goal_tolerance: 0.25
  yaw_goal_tolerance: 0.2
  free_goal_vel: true #到达目标时停止
- complete_global_plan: True
+ complete_global_plan: True #是否完全跟踪全局路径
 
  # Obstacles
 
  min_obstacle_dist: 0.55  # This value must also include our robot's expansion, since footprint_model is set to "line".
- inflation_dist: 0.6
+ inflation_dist: 0.7
  include_costmap_obstacles: True
- costmap_obstacles_behind_robot_dist: 1.5
+ costmap_obstacles_behind_robot_dist: 1.0
  obstacle_poses_affected: 15
 
  dynamic_obstacle_inflation_dist: 0.6

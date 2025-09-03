@@ -4,7 +4,7 @@ global_costmap:
     - { name: obstacle_layer,  type: "costmap_2d::ObstacleLayer" }
     - { name: inflation_layer, type: "costmap_2d::InflationLayer" }
 
-  track_unknown_space: false
+  track_unknown_space: false #是否将未知空间视为障碍物
   global_frame: map
   robot_base_frame: base_link
   map_type: costmap
@@ -31,7 +31,7 @@ global_costmap:
     inflation_option: 3
 
   inflation_layer:
-    inflation_radius: 0.6
+    inflation_radius: 0.4
     cost_scaling_factor: 3
 
 local_costmap:
@@ -70,6 +70,6 @@ local_costmap:
     inflation_option: 3
 
   inflation_layer:
-    inflation_radius: 0.4
+    inflation_radius: 0.55
     cost_scaling_factor: 2.61
 
