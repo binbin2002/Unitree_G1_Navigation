@@ -19,7 +19,7 @@ TebLocalPlannerROS:
 
  # Robot
 
- max_vel_x: 1.0
+ max_vel_x: 0.6
  max_vel_x_backwards: 0.05
  max_vel_y: 0.0
  max_vel_theta: 0.5
@@ -28,7 +28,7 @@ TebLocalPlannerROS:
  min_turning_radius: 0.0 # diff-drive robot (can turn on place!)
 
  footprint_model: # types: "point", "circular", "two_circles", "line", "polygon"
-   type: "line"
+   type: "polygon"
    radius: 0.36 # for type "circular"
    line_start: [0.0, 0.0] # for type "line"
    line_end: [0.2, 0.0] # for type "line"
@@ -40,14 +40,14 @@ TebLocalPlannerROS:
 
  # GoalTolerance
 
- xy_goal_tolerance: 0.2
- yaw_goal_tolerance: 0.1
- free_goal_vel: False
+ xy_goal_tolerance: 0.3
+ yaw_goal_tolerance: 0.2
+ free_goal_vel: true #到达目标时停止
  complete_global_plan: True
 
  # Obstacles
 
- min_obstacle_dist: 0.2  # This value must also include our robot's expansion, since footprint_model is set to "line".
+ min_obstacle_dist: 0.55  # This value must also include our robot's expansion, since footprint_model is set to "line".
  inflation_dist: 0.6
  include_costmap_obstacles: True
  costmap_obstacles_behind_robot_dist: 1.5

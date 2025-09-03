@@ -18,8 +18,8 @@
 
     <include file="$(find pointcloud_to_laserscan)/launch/point_to_scan.launch" />
 
-    <!-- <include file="$(find tool)/launch/body2any_pointcloud.launch">
-    </include> -->
+     <include file="$(find tool)/launch/body2any_pointcloud.launch">
+    </include> 
 
 
     <include file="$(find velocity_smoother_ema)/launch/velocity_smoother_ema.launch">

@@ -31,8 +31,8 @@ global_costmap:
     inflation_option: 3
 
   inflation_layer:
-    inflation_radius: 20
-    cost_scaling_factor: 9
+    inflation_radius: 0.6
+    cost_scaling_factor: 3
 
 local_costmap:
   plugins:
@@ -54,7 +54,7 @@ local_costmap:
   width: 3
   height: 3
   resolution: 0.05
-  obstacle_range: 6.0 #插入代价地图的障碍物应距离机器人的最大默认距离，以米为单位。它可以在每个传感器的基础上进行覆盖操作。
+  obstacle_range: 4.0 #插入代价地图的障碍物应距离机器人的最大默认距离，以米为单位。它可以在每个传感器的基础上进行覆盖操作。
   
   raytrace_range: 6.0 # 清除障碍物范围；
   keep_out_layer:
@@ -70,6 +70,6 @@ local_costmap:
     inflation_option: 3
 
   inflation_layer:
-    inflation_radius: 0.25
+    inflation_radius: 0.4
     cost_scaling_factor: 2.61
 
