@@ -9,7 +9,7 @@
     <param name="sensor_model/max_range" value="100.0" />
 
     <param name="pointcloud_max_z" value="0.15" />
-    <param name="pointcloud_min_z" value="-0.1" />
+    <param name="pointcloud_min_z" value="-0.85" />
 
     <remap from="/cloud_in" to="/body_cloud" />
  

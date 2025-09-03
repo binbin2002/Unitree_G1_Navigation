@@ -5,21 +5,21 @@
     <rosparam command="load" file="$(find fastlio)/config/localize.yaml" />
     <node pkg="fastlio" type="localizer_node" name="localizer_node" output="screen"/>
     <node pkg="fastlio" type="slam_reloc.py" name="slam_reloc" output="screen">
-        <param name="pcd_path" value="/home/unitree/HongTu/G1Nav2D/src/fastlio2/PCD/map.pcd" />
+        <param name="pcd_path" value="/home/fk/Desktop/HongTu/G1Nav2D/src/fastlio2/PCD/map.pcd" />
     </node>
     <include file="$(find fastlio)/launch/gridmap_load.launch">
             <arg name="rviz" value="false"/>
     </include>
     <include file="$(find tool)/launch/downsample_pointcloud.launch">
-        <arg name="pcd_file" value="/home/unitree/HongTu/G1Nav2D/src/fastlio2/PCD/ground_map.pcd"/>
+        <arg name="pcd_file" value="/home/fk/Desktop/HongTu/G1Nav2D/src/fastlio2/PCD/ground_map.pcd"/>
     </include>
 
     <include file="$(find xju_pnc)/launch/move_base.launch" />
 
     <include file="$(find pointcloud_to_laserscan)/launch/point_to_scan.launch" />
 
-    <include file="$(find tool)/launch/body2any_pointcloud.launch">
-    </include>
+    <!-- <include file="$(find tool)/launch/body2any_pointcloud.launch">
+    </include> -->
 
 
     <include file="$(find velocity_smoother_ema)/launch/velocity_smoother_ema.launch">
