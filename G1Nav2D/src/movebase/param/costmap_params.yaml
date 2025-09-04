@@ -12,7 +12,7 @@ global_costmap:
   footprint_padding: 0.05
 
   update_frequency: 2.0
-  publish_frequency: 1.0
+  publish_frequency: 2.0
   transform_tolerance: 0.5
 
   static_map: true
@@ -31,7 +31,7 @@ global_costmap:
     inflation_option: 3
 
   inflation_layer:
-    inflation_radius: 0.4
+    inflation_radius: 0.3
     cost_scaling_factor: 3
 
 local_costmap:
@@ -46,7 +46,7 @@ local_costmap:
   footprint_padding: 0.0
 
   update_frequency: 5.0
-  publish_frequency: 1.0
+  publish_frequency: 2.0
   transform_tolerance: 0.5
 
   static_map: false
@@ -70,6 +70,6 @@ local_costmap:
     inflation_option: 3
 
   inflation_layer:
-    inflation_radius: 0.55
+    inflation_radius: 0.45
     cost_scaling_factor: 2.61
 

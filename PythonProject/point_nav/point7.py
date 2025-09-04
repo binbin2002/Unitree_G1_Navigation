@@ -101,7 +101,7 @@ if __name__ == "__main__":
     target_x=-4.030431747436523
     target_y=9.316827774047852
     target_theta = 0.00099945068359375
-    audio_file = "/home/fk/Desktop/HongTu/PythonProject/point_nav/audio/6.mp3"
+    audio_file = "/home/fk/Desktop/HongTu/PythonProject/point_nav/audio/7.mp3"
     threshold = 0.5
 
     node = NavPointPlayer(target_x, target_y, target_theta, audio_file, threshold)
