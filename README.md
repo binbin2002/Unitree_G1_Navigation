@@ -133,3 +133,10 @@ rosrun map_server map_saver map:/projected_map -f /home/nvidia/map
 python3 point1.py
 ```
 
+### 4. 启动SDK
+``` bash
+cd HongTu/unitee_sdk2_python/example/g1/high_level/
+python3 g1_control.py enp3s0
+```
+
+

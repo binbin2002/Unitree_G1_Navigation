@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+'''
+@brief
+    功能：给定单个目标点，移动机器人到该点，然后播放音频
+    1.订阅 /move_base/feedback 获取当前位姿
+    2.发布导航目标（MoveBaseActionGoal）
+    3.当距离目标点小于阈值时，终止 move_base 并播放音频'''
 import rospy
 import math
 import os
@@ -11,9 +17,12 @@ from std_msgs.msg import Header
 from playsound import playsound
 from actionlib_msgs.msg import GoalID
 
+#s 
+#
 
 class NavPointPlayer:
     def __init__(self, target_x, target_y, target_theta, audio_file, threshold=0.2):
+
         self.target_x = target_x
         self.target_y = target_y
         self.target_theta = target_theta
@@ -69,6 +78,7 @@ class NavPointPlayer:
 
     def play_audio(self):
         def _play():
+            rospy.sleep(5)  # 到达目标点后等待 4 秒
             abs_path = os.path.abspath(self.audio_file)
             try:
                 playsound(abs_path)  # 阻塞直到播放完成
@@ -92,9 +102,9 @@ if __name__ == "__main__":
     target_theta=0.00099945068359375
 #    target_theta = -3.037
     
-    audio_file = "audio/output.mp3"
+    audio_file = "/home/fk/Desktop/HongTu/PythonProject/point_nav/audio/1.mp3"
 
-    threshold = 0.2  # 从 0.5 米减小到 0.2 米
+    threshold = 0.3  # 从 0.5 米减小到 0.2 米
 
     node = NavPointPlayer(target_x, target_y, target_theta, audio_file, threshold)
     rospy.spin()

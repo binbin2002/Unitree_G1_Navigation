@@ -36,7 +36,7 @@
  <remap from="cloud_in" to="/base_link_cloud"/> 
  
  <param name="transform_tolerance" value="0.01" />
- <param name="min_height" value="-1。4" />
+ <param name="min_height" value="-1" />
  <param name="max_height" value="0.15" />
  <param name="angle_min" value="-3.1425926" />
  <param name="angle_max" value="3.1415926" />

@@ -1,3 +1,15 @@
+"""@brief
+TTSClient: 用于与文本转语音服务交互的客户端
+    功能:给定文本，合成语音并保存为音频文件
+    支持功能:
+        1. 健康检查 (无需认证)
+        2. 语音合成
+        3. 查询音色
+        4. 密钥管理
+
+"""
+
+
 import requests
 
 class TTSClient:
@@ -59,6 +71,6 @@ if __name__ == "__main__":
     client = TTSClient(BASE_URL, API_KEY)
 
     print("健康检查:", client.health())
-    print(client.tts("你好，我是小峰，欢迎来到峰客机器人有限公司", "zh-CN-XiaoxiaoNeural", "yuyin/audio/output.mp3"))
+    print(client.tts("最后是“挑战杯”竞赛相关区域。“挑战杯”堪称当代大学生科技创新的“奥林匹克”盛会。青年创新创业基地作为“挑战杯”创新成果孵化转化基地，一方面设置展示专区推介创新成果，另一方面打造孵化专区，为“挑战杯”项目团队提供全方位创业指导与扶持，促进优秀科创成果从赛场走向市场应用。", "zh-CN-XiaoxiaoNeural", "yuyin/audio/9.mp3"))
     #print("音色列表:", client.voices())
     #print("已有密钥:", client.keys("GET"))

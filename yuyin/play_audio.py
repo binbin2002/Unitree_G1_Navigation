@@ -1,8 +1,10 @@
+"""@brief
+    功能：播放音频文件的简单脚本
+"""
 
 import os
 import threading
 from playsound import playsound
-
 
 
 def play_audio(audio_file):
