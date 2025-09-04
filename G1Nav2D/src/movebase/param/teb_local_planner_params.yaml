@@ -1,17 +1,20 @@
 TebLocalPlannerROS:
 
  odom_topic: slam_odom
+  
+  # 机器人模型类型
+ #robot_model_type: "omnidirectional"   # 全向机器人
+
 
  # Trajectory
-
  teb_autosize: True
  dt_ref: 0.2 #时间分辨率
  dt_hysteresis: 0.1 #时间滞后性
  max_samples: 500
  global_plan_overwrite_orientation: True #是否覆盖全局路径的方向
  allow_init_with_backwards_motion: False #是否允许机器人向后移动
- max_global_plan_lookahead_dist: 4.0 #全局路径前瞻距离
- global_plan_viapoint_sep: 0.4 #全局路径中间点的间隔距离
+ max_global_plan_lookahead_dist: 5.0 #全局路径前瞻距离
+ global_plan_viapoint_sep: 0.5 #全局路径中间点的间隔距离
  global_plan_prune_distance: 0.3
  exact_arc_length: False
  feasibility_check_no_poses: 5
@@ -19,12 +22,11 @@ TebLocalPlannerROS:
 
  # Robot
 
- max_vel_x: 1.0
- max_vel_x_backwards: 0.05
- max_vel_y: 0.0
- max_vel_theta: 2.0
- acc_lim_x: 1.0
- acc_lim_theta: 1.5
+ max_vel_x: 1.5
+ max_vel_x_backwards: 0.1
+ max_vel_theta: 2.5
+ acc_lim_x: 1.5
+ acc_lim_theta: 3.0
  min_turning_radius: 0.0 # diff-drive robot (can turn on place!)
 
  footprint_model: # types: "point", "circular", "two_circles", "line", "polygon"
@@ -68,10 +70,11 @@ TebLocalPlannerROS:
  optimization_verbose: False
  penalty_epsilon: 0.03
  obstacle_cost_exponent: 4
- weight_max_vel_x: 2
- weight_max_vel_theta: 1
- weight_acc_lim_x: 1
- weight_acc_lim_theta: 1
+
+ weight_max_vel_x: 2  # X 方向最大速度权重
+ weight_max_vel_theta: 3 # 最大角速度权重
+ weight_acc_lim_x: 2 
+ weight_acc_lim_theta: 3 # 最大角加速度权重
  weight_kinematics_nh: 1000
  weight_kinematics_forward_drive: 1
  weight_kinematics_turning_radius: 1

@@ -36,7 +36,9 @@ class NavPointPlayer:
         self.feedback_sub = rospy.Subscriber("/move_base/feedback", MoveBaseActionFeedback, self.feedback_callback)
         # 添加 move_base/cancel 服务客户端
         self.cancel_pub = rospy.Publisher("/move_base/cancel", GoalID, queue_size=1)
-
+          # 注册节点关闭时的回调函数
+        rospy.on_shutdown(self.on_shutdown)
+        
         rospy.sleep(1.0)  # 等待topic连接
         self.publish_goal()
 
@@ -78,7 +80,7 @@ class NavPointPlayer:
 
     def play_audio(self):
         def _play():
-            rospy.sleep(5)  # 到达目标点后等待 4 秒
+            rospy.sleep(4)  # 到达目标点后等待 4 秒
             abs_path = os.path.abspath(self.audio_file)
             try:
                 playsound(abs_path)  # 阻塞直到播放完成
@@ -89,6 +91,14 @@ class NavPointPlayer:
 
         t = threading.Thread(target=_play)
         t.start()
+    
+    def on_shutdown(self):
+        """
+        节点关闭时的回调函数，停止 move_base
+        """
+        rospy.loginfo("[关闭节点] 停止 move_base...")
+        cancel_msg = GoalID()
+        self.cancel_pub.publish(cancel_msg)
 
 if __name__ == "__main__":
     rospy.init_node("nav_point_player")
