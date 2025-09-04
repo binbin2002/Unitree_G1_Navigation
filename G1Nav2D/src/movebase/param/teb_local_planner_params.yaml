@@ -5,13 +5,13 @@ TebLocalPlannerROS:
  # Trajectory
 
  teb_autosize: True
- dt_ref: 0.3 #时间分辨率
+ dt_ref: 0.2 #时间分辨率
  dt_hysteresis: 0.1 #时间滞后性
  max_samples: 500
  global_plan_overwrite_orientation: True #是否覆盖全局路径的方向
  allow_init_with_backwards_motion: False #是否允许机器人向后移动
- max_global_plan_lookahead_dist: 2.0 #全局路径前瞻距离
- global_plan_viapoint_sep: 0.2 #全局路径中间点的间隔距离
+ max_global_plan_lookahead_dist: 4.0 #全局路径前瞻距离
+ global_plan_viapoint_sep: 0.4 #全局路径中间点的间隔距离
  global_plan_prune_distance: 0.3
  exact_arc_length: False
  feasibility_check_no_poses: 5
@@ -19,12 +19,12 @@ TebLocalPlannerROS:
 
  # Robot
 
- max_vel_x: 0.7
+ max_vel_x: 1.0
  max_vel_x_backwards: 0.05
  max_vel_y: 0.0
- max_vel_theta: 0.5
- acc_lim_x: 0.5
- acc_lim_theta: 0.5
+ max_vel_theta: 2.0
+ acc_lim_x: 1.0
+ acc_lim_theta: 1.5
  min_turning_radius: 0.0 # diff-drive robot (can turn on place!)
 
  footprint_model: # types: "point", "circular", "two_circles", "line", "polygon"
@@ -40,7 +40,7 @@ TebLocalPlannerROS:
 
  # GoalTolerance
 
- xy_goal_tolerance: 0.25
+ xy_goal_tolerance: 0.35
  yaw_goal_tolerance: 0.2
  free_goal_vel: true #到达目标时停止
  complete_global_plan: True #是否完全跟踪全局路径
@@ -53,7 +53,7 @@ TebLocalPlannerROS:
  costmap_obstacles_behind_robot_dist: 1.0
  obstacle_poses_affected: 15
 
- dynamic_obstacle_inflation_dist: 0.6
+ dynamic_obstacle_inflation_dist: 0.8
  include_dynamic_obstacles: True
 
  costmap_converter_plugin: ""
@@ -77,12 +77,12 @@ TebLocalPlannerROS:
  weight_kinematics_turning_radius: 1
  weight_optimaltime: 1 # must be > 0
  weight_shortest_path: 0
- weight_obstacle: 100
- weight_inflation: 0.2
- weight_dynamic_obstacle: 2
- weight_dynamic_obstacle_inflation: 0.1
+ weight_obstacle: 200  # 距离障碍物权重，值越大，距离障碍物越远 # fault: 100
+ weight_inflation: 0.3
+ weight_dynamic_obstacle: 4 # 动态障碍物权重，值越大，距离动态障碍物越远 # falut: 2
+ weight_dynamic_obstacle_inflation: 0.2 # 动态障碍物膨胀权重，值越大，距离动态障碍物越远 # fault: 0.1
  weight_viapoint: 10
- weight_adapt_factor: 2
+ weight_adapt_factor: 2 #权重自适应因子，值越大，权重变化越快 # fault: 2
 
  # Homotopy Class Planner
 
