@@ -19,8 +19,8 @@ for script in "${scripts[@]}"; do
     echo "运行脚本: $script"
     python3 $script
     echo "完成: $script"
-    echo "等待 5 秒后运行下一个脚本..."
-    sleep 5  # 等待 5 秒
+    echo "等待 2 秒后运行下一个脚本..."
+    sleep 2  # 等待 5 秒
 done
 
 echo "所有脚本运行完成！"

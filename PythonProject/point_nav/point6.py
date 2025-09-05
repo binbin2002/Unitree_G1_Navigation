@@ -78,7 +78,7 @@ class NavPointPlayer:
 
     def play_audio(self):
         def _play():
-            rospy.sleep(5)  # 到达目标点后等待 4 秒
+            rospy.sleep(2)  # 到达目标点后等待 4 秒
             abs_path = os.path.abspath(self.audio_file)
             try:
                 playsound(abs_path)  # 阻塞直到播放完成
