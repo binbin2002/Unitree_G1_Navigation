@@ -1,10 +1,10 @@
 shutdown_costmaps: false #代价地图在导航过程中是否关闭
-planner_frequency: 1.0
+planner_frequency: 2.0 # 设置全局路径规划器的更新频率为 1 Hz #default 1.0
 controller_frequency: 2.0
-planner_patience: 5.0
+planner_patience: 4.0
 controller_patience: 10.0
 conservative_reset_dist: 3.0 #清除代价地图的距离
-oscillation_timeout: 8.0 #振荡恢复行为的超时时间
+oscillation_timeout: 5.0 #振荡恢复行为的超时时间
 oscillation_distance: 0.35 #振荡恢复行为的最小距离
 base_global_planner: global_planner/GlobalPlanner
 base_local_planner: teb_local_planner/TebLocalPlannerROS

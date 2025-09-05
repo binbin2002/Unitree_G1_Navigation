@@ -56,7 +56,6 @@ class MultiNavPointPlayer:
         self.goal_pub.publish(goal)
 
     def feedback_callback(self, msg):
-        """处理导航反馈，判断是否到达目标点"""
         if self.reached:
             return
 
@@ -65,7 +64,6 @@ class MultiNavPointPlayer:
         dy = current_pose.position.y - self.target_y
         dist = math.hypot(dx, dy)
 
-        # 当前 yaw
         _, _, current_theta = tft.euler_from_quaternion([
             current_pose.orientation.x,
             current_pose.orientation.y,
@@ -73,74 +71,34 @@ class MultiNavPointPlayer:
             current_pose.orientation.w
         ])
 
-        # 角度差
         angle_diff = self.normalize_angle(self.target_theta - current_theta)
 
-        rospy.loginfo_throttle(
-            2, f"[当前位置] ({current_pose.position.x:.2f}, {current_pose.position.y:.2f}) "
-            f"-> 距离目标 {dist:.2f} m, 姿态差 {angle_diff:.2f} rad"
-        )
+        rospy.loginfo_throttle(1, f"[当前位置] ({current_pose.position.x:.2f}, {current_pose.position.y:.2f}) "
+                                   f"-> 距离目标 {dist:.2f} m, 姿态差 {math.degrees(angle_diff):.1f}°")
 
-        # 到达位置阈值
         if dist <= self.threshold:
-            # 姿态不对齐，先调整姿态
+            # 已到达目标点附近
             if abs(angle_diff) > self.angle_threshold:
-                rospy.loginfo("[姿态调整] 姿态未对齐，开始微调...")
-                current_theta = self.adjust_orientation(current_theta)
+                # 姿态未对齐 -> 发布角速度
+                twist = Twist()
+                twist.angular.z = 0.3 if angle_diff > 0 else -0.3
+                self.cmd_vel_pub.publish(twist)
+                rospy.loginfo(f"[姿态调整] 角度差 {math.degrees(angle_diff):.1f}°，调整中...")
+            else:
+                # 姿态对齐 -> 停止 + 播放音频
+                twist = Twist()
+                self.cmd_vel_pub.publish(twist)  # 停止当前速度
+                rospy.loginfo("[到达目标] 姿态调整完成，开始播报音频...")
 
-                # 更新角度差
-                angle_diff = self.normalize_angle(self.target_theta - current_theta)
+                self.play_audio()  # 阻塞，直到音频播放结束
+                rospy.sleep(1.0)   # 给一点缓冲
 
-            # 姿态对齐后停止机器人并播放音频
-            if abs(angle_diff) <= self.angle_threshold:
-                rospy.loginfo("[到达目标] 姿态调整完成，停止 move_base 并播放音频...")
+                self.cancel_pub.publish(GoalID())  # 播放结束后再停止 move_base
+                rospy.loginfo("[到达目标] 播报完成，停止 move_base。")
                 self.reached = True
 
-                # 取消当前目标
-                self.cancel_pub.publish(GoalID())
 
-                # 播放音频
-                self.play_audio()
-
-    def adjust_orientation(self,current_theta):
-        """使用 feedback 调整姿态，直到对齐"""
-        twist = Twist()
-        angular_speed = 0.5  # rad/s
-        rate = rospy.Rate(2)  # 2Hz
-
-        while not rospy.is_shutdown():
-            try:
-                msg = rospy.wait_for_message("/move_base/feedback", MoveBaseActionFeedback, timeout=1.0)
-            except rospy.ROSException:
-                rospy.logwarn("[姿态调整] 等待 feedback 超时")
-                continue
-
-            current_pose = msg.feedback.base_position.pose
-            _, _, current_theta = tft.euler_from_quaternion([
-                current_pose.orientation.x,
-                current_pose.orientation.y,
-                current_pose.orientation.z,
-                current_pose.orientation.w
-            ])
-            angle_diff = self.normalize_angle(self.target_theta - current_theta)
-
-            if abs(angle_diff) <= self.angle_threshold:
-                break
-
-            twist.angular.z = angular_speed if angle_diff > 0 else -angular_speed
-            self.cmd_vel_pub.publish(twist)
-
-            direction = "逆时针" if twist.angular.z > 0 else "顺时针"
-            rospy.loginfo(f"[姿态调整] 当前角度差: {angle_diff:.3f} rad, 调整方向: {direction}")
-
-            rate.sleep()
-
-        # 停止旋转
-        twist.angular.z = 0
-        self.cmd_vel_pub.publish(twist)
-        rospy.loginfo("[姿态调整] 调整完成")
-
-        return current_theta
+        
 
     def play_audio(self):
         """播放音频"""
