@@ -193,12 +193,12 @@ python3 g1_control.py enp3s0
 
 ## Thanks
 本项目是在[Hongtu](https://github.com/yuanqizhiti/HongTu)基础上完善的，添加了自己在实机部署过程中遇到的一些problem和理解。
+感谢上述所有开源项目贡献者。
 - [FAST-LIO2](https://github.com/wh200720041/FAST_LIO2)
 - [Livox-SDK2](https://github.com/Livox-SDK/Livox-SDK2)
 - [Unitree_SDK2_python](https://github.com/unitreerobotics/unitree_sdk2_python)
 
 
 ## License
-本项目仅供学习交流，请遵守相关开源协议
+本项目仅供学习交流，请遵守相关开源协议。
 
-s
