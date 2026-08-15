@@ -1,0 +1,3 @@
+[submodule "unitree_sdk2_python/cyclonedds"]
+	path = unitree_sdk2_python/cyclonedds
+	url = https://github.com/eclipse-cyclonedds/cyclonedds.git
